@@ -21,7 +21,7 @@ jobs:
       - name: Run synthetic tests without installing dependencies
         run: node --test tests/open-modules.test.mjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -32,8 +32,8 @@ jobs:
           node-version: 24
       - name: Build only the public utilities
         run: npm run build:tools
-      - name: Install browser test dependency
-        run: npm --prefix website install --no-save --ignore-scripts --omit=optional --no-audit --no-fund playwright@1.56.1
+      - name: Capture public dependency lock candidate
+        run: cat website/package-lock.json
       - name: Install Chromium
         run: cd website && npx --no-install playwright install --with-deps chromium
       - name: Test local processing and network boundary
