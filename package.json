@@ -1,0 +1,1 @@
+{"name":"unspill-trust","private":true,"version":"0.1.0","type":"module","engines":{"node":"24.x"},"dependencies":{"tinfoil":"1.4.0"},"scripts":{"test":"node --test tests/open-modules.test.mjs","verify:router":"node scripts/check-router.mjs"}}

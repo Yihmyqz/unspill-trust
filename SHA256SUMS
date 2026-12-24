@@ -2,5 +2,6 @@
 d3880e3cb9e3e4e1dc93940a5780e24dc2a2f95faef276a448ed65c6571560ab  src/open/pdf-selection.ts
 3840dee36d251c37bb7a6f31913345248f75aafd399d039a3e26b619856c73c2  src/open/record-crypto.ts
 ad85196c7ff50ac76b1c151babc6224b6da125bfb824161021db8ca3a11f2e42  src/open/request-scope.ts
+acb7cc0d7a979d757e2c1e0476d90dbd174b95e1ef5e03c9063d8c14d3daf4d9  src/open/router-client.ts
 ff40c8530ba2eb166171160ccb19a84e048de33ed5dd4901033c67132c9839bb  src/open/verification.ts
 85e00e63867eb27e959cb0504ca853f65d88cbc641b212925d3bcc2eeb72a7e5  tests/open-modules.test.mjs

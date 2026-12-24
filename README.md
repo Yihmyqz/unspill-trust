@@ -10,6 +10,7 @@
 
 | Module | Purpose | Documentation |
 |---|---|---|
+| [Router adapter](src/open/router-client.ts) | Construct the protected SDK connection and check the live router without a prompt. | [Live verification](https://unspill.ai/verify/) |
 | [Verification](src/open/verification.ts) | Require explicit positive verification evidence and cancel an in-progress readiness check. | [Architecture](https://unspill.ai/security/architecture/) |
 | [Record encryption](src/open/record-crypto.ts) | Seal and authenticate browser history records with AES-GCM and vault/record-bound associated data. | [Local encryption](https://unspill.ai/security/local-encryption/) |
 | [Device cryptography](src/open/device-crypto.ts) | Create device keys, compare pairing fingerprints, wrap and open a vault-key grant. | [Device sync](https://unspill.ai/security/device-sync/) |
@@ -29,6 +30,17 @@ node --test tests/open-modules.test.mjs
 ```
 
 The fixtures contain synthetic data. They test positive verification evidence, cancellation, wrong record/vault identity, altered ciphertext, grant identity/epoch and page inclusion. They do not constitute an audit or a complete end-to-end inference test.
+
+## Independently check the live router
+
+Install the pinned SDK, then run the same router-check adapter used by the Web client:
+
+```sh
+npm install --ignore-scripts
+npm run verify:router
+```
+
+The check makes a network request to the Unspill chat origin to verify its router. No prompt, files or account tokens are sent by this script. A successful check records the SDK's result and available release fingerprints at that time. It still relies on the upstream SDK and expected workload verification, and does not prove the installed client or every individual reply. Failure or missing evidence is unconfirmed.
 
 ## Scope and version
 

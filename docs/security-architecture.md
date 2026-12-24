@@ -1,7 +1,7 @@
 # Security architecture
 
 ## Protected inference
-For supported protected models, Unspill prepares context on the device, waits for the Tinfoil SDK to verify the connection and uses its encrypted transport. The source in this repository covers recording positive verification and cancelling readiness, not the full SDK or entire inference path. See the [upstream SDK](https://github.com/tinfoilsh/tinfoil-js), [upstream visibility portal](https://visibility.tinfoil.sh/) and [Unspill verification guide](https://unspill.ai/verify/).
+For supported protected models, Unspill prepares context on the device, waits for the Tinfoil SDK to verify the connection and uses its encrypted transport. The source in this repository covers the SDK connection adapter, live router check, recording positive verification and cancelling readiness. The full SDK and entire inference path remain separate. See the [upstream SDK](https://github.com/tinfoilsh/tinfoil-js), [upstream visibility portal](https://visibility.tinfoil.sh/) and [Unspill verification guide](https://unspill.ai/verify/).
 
 External-model recipients follow a different boundary. The selected provider processes the user-approved context. Search and connectors can disclose data to other services according to the chosen action. A receipt from a protected router does not prove the security of a third-party provider.
 
