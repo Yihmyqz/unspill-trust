@@ -40,3 +40,31 @@ test('page selection and explicit request scope fail closed',()=>{
   assert.equal(selection.get('omit'),false);assert.equal(selection.has('unknown'),false);
   assert.throws(()=>includedIds([{id:'duplicate',included:true},{id:'duplicate',included:false}]));
 });
+
+test('record encryption uses fresh IVs and rejects a different key', async()=>{
+  const key=await importContentKey(crypto.getRandomValues(new Uint8Array(32)));
+  const other=await importContentKey(crypto.getRandomValues(new Uint8Array(32)));
+  const original=await sealRecord(key,'v','r',{marker:'fictional'});
+  const repeated=await sealRecord(key,'v','r',{marker:'fictional'});
+  assert.equal(original.iv.length,12);
+  assert.notDeepEqual(original.iv,repeated.iv);
+  await assert.rejects(openRecord(other,'v','r',original));
+});
+test('wrong device cannot decrypt a content-key grant',async()=>{
+  const device=await createIdentity(), other=await createIdentity();
+  const grant=await sealGrant(crypto.getRandomValues(new Uint8Array(32)),device.bundle,'owner','vault',device.deviceId,1);
+  await assert.rejects(openGrant(grant,other,'owner','vault',1));
+  assert.notEqual(await pairingFingerprint('owner','vault',device.deviceId,device.bundle),await pairingFingerprint('owner','vault',other.deviceId,other.bundle));
+});
+test('a pre-cancelled readiness check never starts the SDK call',async()=>{
+  const controller=new AbortController();controller.abort();
+  let called=false;
+  await assert.rejects(async()=>waitForVerification({ready:async()=>{called=true;}},controller.signal));
+  assert.equal(called,false);
+});
+test('page selection rejects oversized selections and requires explicit pages above the default maximum',()=>{
+  assert.throws(()=>selectPdfPages(100,new Set(Array.from({length:13},(_,i)=>i+1))));
+  assert.throws(()=>selectPdfPages(101));
+  assert.deepEqual(selectPdfPages(101,new Set([101,2])),[2,101]);
+  assert.throws(()=>selectPdfPages(Number.NaN,new Set([1])));
+});

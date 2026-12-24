@@ -2,54 +2,53 @@
 
 **Privacy you can verify.**
 
-[Unspill](https://unspill.ai/) is a private AI workspace. The Trust repository publishes selected privacy-critical source modules and local utility implementations so anyone can inspect them, run synthetic tests and understand their scope.
+[Unspill](https://unspill.ai/) is a private AI assistant for everyday questions and sensitive documents. Unspill Trust publishes selected privacy-critical modules from the Web client and the source of two free local tools. Inspect the actual code, test it with fictional data and check the live router yourself.
 
-[Open source overview](https://unspill.ai/open-source/) · [Check a live connection](https://unspill.ai/verify/)
+[Open Source & Verification](https://unspill.ai/open-source/) · [Run the live router check](https://chat.unspill.ai/?check=router) · [Verification guide](https://unspill.ai/verify/) · [Release evidence](docs/release-evidence.md)
 
-## Inspect the code
+## What you can verify
 
-| Module | Purpose | Documentation |
+| Evidence | Try it without an account | Source in this release |
 |---|---|---|
-| [Router adapter](src/open/router-client.ts) | Construct the protected SDK connection and check the live router without a prompt. | [Live verification](https://unspill.ai/verify/) |
-| [Verification](src/open/verification.ts) | Require explicit positive verification evidence and cancel an in-progress readiness check. | [Architecture](https://unspill.ai/security/architecture/) |
-| [Record encryption](src/open/record-crypto.ts) | Seal and authenticate browser history records with AES-GCM and vault/record-bound associated data. | [Local encryption](https://unspill.ai/security/local-encryption/) |
-| [Device cryptography](src/open/device-crypto.ts) | Create device keys, compare pairing fingerprints, wrap and open a vault-key grant. | [Device sync](https://unspill.ai/security/device-sync/) |
-| [Request scope](src/open/request-scope.ts) | Map prepared items to explicit inclusion decisions, rejecting duplicate identities. | [Model privacy](https://unspill.ai/security/model-privacy/) |
-| [PDF selection](src/open/pdf-selection.ts) | Validate selected one-based page numbers. | [Data flow](https://unspill.ai/security/data-flow/) |
-| [PDF text tool](website/public/tools/pdf-page-extractor/tool.mjs) | Extract text from selected PDF pages in a browser. | [Try the tool](https://unspill.ai/tools/pdf-page-extractor/) |
-| [OCR tool](website/public/tools/local-ocr/tool.js) | Recognize English text in an image in a browser using same-origin OCR assets. | [Try the tool](https://unspill.ai/tools/local-ocr/) |
+| Protected connection | [Check the live router](https://chat.unspill.ai/?check=router) | [Router adapter](src/open/router-client.ts), [verification record](src/open/verification.ts) |
+| Local encrypted records | Run the wrong-vault and altered-ciphertext tests | [Record encryption](src/open/record-crypto.ts) · [Guide](https://unspill.ai/security/local-encryption/) |
+| Device pairing | Run key-grant and fingerprint tests | [Device crypto](src/open/device-crypto.ts) · [Guide](https://unspill.ai/security/device-sync/) |
+| Explicit context inclusion | Run omitted/duplicate item tests | [Request scope](src/open/request-scope.ts) · [Model privacy](https://unspill.ai/security/model-privacy/) |
+| PDF page selection | [Try the text extractor](https://unspill.ai/tools/pdf-page-extractor/) | [Selection](src/open/pdf-selection.ts), [tool](website/public/tools/pdf-page-extractor/tool.mjs) |
+| Local English OCR | [Try the image tool](https://unspill.ai/tools/local-ocr/) | [Tool](website/public/tools/local-ocr/tool.js) |
 
-## Verify the modules locally
+The complete application, backend, model routing and workspace implementation remain proprietary. The published modules are not a self-hostable Unspill server or full client. A source release is not a product-wide audit, a signed desktop build, or a promise of identical privacy for every model.
 
-Use Node.js 24 or later. No dependencies, account or network access are required to run the module tests.
+## Run the independent source tests
+
+Node.js 24. No package install, account or network request is needed for the tests after checkout.
 
 ```sh
-git clone https://github.com/Yihmyqz/unspill-trust.git
+git clone --branch v0.1.0 --depth 1 https://github.com/Yihmyqz/unspill-trust.git
 cd unspill-trust
 node --test tests/open-modules.test.mjs
+shasum -a 256 -c SHA256SUMS
 ```
 
-The fixtures contain synthetic data. They test positive verification evidence, cancellation, wrong record/vault identity, altered ciphertext, grant identity/epoch and page inclusion. They do not constitute an audit or a complete end-to-end inference test.
+On Linux, use `sha256sum -c SHA256SUMS`. The manifest covers the reviewed release files, excluding itself. It detects changed bytes; it does not authenticate a publisher or prove the delivered app was built from them. [Public CI runs](https://github.com/Yihmyqz/unspill-trust/actions) are separate evidence of these synthetic tests.
 
-## Independently check the live router
-
-Install the pinned SDK, then run the same router-check adapter used by the Web client:
+## Check the current live router from a terminal
 
 ```sh
 npm install --ignore-scripts
 npm run verify:router
 ```
 
-The check makes a network request to the Unspill chat origin to verify its router. No prompt, files or account tokens are sent by this script. A successful check records the SDK's result and available release fingerprints at that time. It still relies on the upstream SDK and expected workload verification, and does not prove the installed client or every individual reply. Failure or missing evidence is unconfirmed.
+This optional network check uses the pinned direct SDK dependency and the same adapter used by Web client source. The CLI contacts the Unspill chat origin using the SDK; it submits no prompt, files, account tokens or model requests. It reports UTC check time, release and fingerprint fields when present. The SDK and expected workload, client integrity and hardware roots remain trust dependencies. An unavailable or incomplete check is unconfirmed. This is not independent verification of a separate GPU report, every inference, or a past reply.
 
-## Scope and version
+## Scope, versions and evidence
 
-The initial components are extracted from the Unspill application source and are integrated into its Web client source tree. The source release does not establish that a particular browser session or signed desktop binary is built from these exact bytes. The native verifier, native key adapter, complete request projection, synchronization service, model routing, business logic and complete clients remain outside this repository. A desktop package may use an older version.
+The initial versioned source release is **v0.1.0**. The six shared modules and two browser tool scripts are extracted from the corresponding application source paths; private verification tests check the exact exported bytes. The version is independent of the Unspill product version. See [release evidence](docs/release-evidence.md) and [security architecture](docs/security-architecture.md). Native adapters, complete context projection and authorization are not part of this release. The website hosts the browser tools' dependencies on its own origin; the published JavaScript files are inspectable, but the complete website and a standalone bundled build are not provided in this release.
 
-See [security architecture and scope](docs/security-architecture.md), the [sync protocol](docs/device-sync.md), and [release evidence](docs/release-evidence.md).
+## Report a concern
 
-## Contribute
+[Security reporting](SECURITY.md) · general improvements and fictional regression tests are welcome. Never post real chat data, documents, tokens or exploit details in public issues.
 
-Use fictional examples only. Report suspected vulnerabilities privately via [SECURITY.md](SECURITY.md). General improvements, tests and documentation fixes are welcome.
+## License and brand
 
-Apache-2.0 for our published code. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for separate dependencies. Unspill's full application remains proprietary.
+The reviewed source is Apache-2.0 ([LICENSE](LICENSE)); upstream dependencies retain their own terms ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). The license does not permit implying that your fork is an official Unspill service or endorsement. See [NOTICE](NOTICE). No rights are granted to the proprietary product outside this repository.

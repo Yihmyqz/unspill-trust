@@ -1,3 +1,5 @@
 # Security
 
-Contact sayhi@unspill.ai with a private report. Describe the affected version, component, observed behavior, reproduction with synthetic data and the expected security property. Do not include production credentials, private keys, real user conversations or documents. Avoid posting exploitable details publicly before they can be investigated. The repository is a limited source release, and missing evidence should be reported as such.
+Contact sayhi@unspill.ai privately with the affected component, source release or app version, observed behavior, expected security property and a reproducible example using fabricated data. Do not post exploitable details in public issues. Do not include credentials, real user conversations, private keys or customer documents. We will investigate in good faith and coordinate disclosure; absence of a fixed response time or bounty is not evidence of an audit. If a live check or source integrity check is incomplete, treat it as unconfirmed.
+
+This is a limited source release. Report product concerns through the same contact; source tests cover only their documented scope.

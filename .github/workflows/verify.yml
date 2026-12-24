@@ -1,0 +1,22 @@
+name: Trust source verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check release source bytes
+        run: sha256sum -c SHA256SUMS
+      - name: Run synthetic tests without installing dependencies
+        run: node --test tests/open-modules.test.mjs
