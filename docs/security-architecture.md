@@ -3,7 +3,7 @@
 ## Protected inference
 For supported protected models, Unspill prepares context on the device, waits for the Tinfoil SDK to verify the connection and uses its encrypted transport. The source in this repository covers the SDK connection adapter, live router check, recording positive verification and cancelling readiness. The full SDK and entire inference path remain separate. See the [upstream SDK](https://github.com/tinfoilsh/tinfoil-js), [upstream visibility portal](https://visibility.tinfoil.sh/) and [Unspill verification guide](https://unspill.ai/verify/).
 
-External-model recipients follow a different boundary. The selected provider processes the user-approved context. Search and connectors can disclose data to other services according to the chosen action. A receipt from a protected router does not prove the security of a third-party provider.
+External-model recipients follow a different boundary. Unspill and the selected model provider can read the user-approved context on this separate HTTPS path. Search and connectors can disclose data to other services according to the chosen action. A receipt from a protected router does not prove the security of a third-party provider.
 
 ## Local storage
 The record module uses WebCrypto AES-GCM, random 96-bit IVs and UTF-8 JSON. The authenticated additional data is the JSON array ["unspill-history", 1, vault, record]. The browser key imports with extractable=false. A wrong vault, record or altered ciphertext must fail authentication. A native adapter uses the same AAD convention; that adapter is not part of this repository.
