@@ -1,0 +1,13 @@
+// Generates only the two local utilities; no application, account or website shell.
+import {mkdir,writeFile} from 'node:fs/promises';
+import './build-local-tools.mjs';
+const root=new URL('../website/public/',import.meta.url);
+const css='body{font:18px system-ui,sans-serif;line-height:1.5;max-width:720px;margin:3rem auto;padding:0 1rem;color:#241d25;background:#faf9fa}h1{line-height:1.15}a{color:#74364c}label{display:block;margin-top:1rem}input,textarea,button{font:inherit;box-sizing:border-box;max-width:100%}textarea{display:block;width:100%;min-height:12rem}button{margin:.5rem .5rem .5rem 0;padding:.5rem .8rem;border:1px solid #a6949d;border-radius:.4rem;background:white;color:#241d25}button:disabled{opacity:.5}';
+await mkdir(new URL('tools/',root),{recursive:true});
+await writeFile(new URL('tools/standalone.css',root),css);
+for(const [slug,pdf] of [['pdf-page-extractor',true],['local-ocr',false]]){
+ const title=pdf?'PDF page text extractor':'Local English image OCR';
+ await mkdir(new URL('tools/'+slug+'/',root),{recursive:true});
+ await writeFile(new URL('tools/'+slug+'/index.html',root),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="stylesheet" href="/tools/standalone.css"><script type="module" src="/tools/${slug}/${pdf?'tool.mjs':'tool.js'}"></script><main><h1>${title}</h1><p>Standalone source utility. No account or upload. Review results before sharing.</p><label for="file">Choose ${pdf?'a PDF':'an image'}</label><input id="file" type="file" accept="${pdf?'application/pdf,.pdf':'image/png,image/jpeg,image/webp'}">${pdf?'<label for="pages">Pages</label><input id="pages" disabled>':''}<div><button id="run" disabled>${pdf?'Extract selected text':'Recognize text'}</button><button id="sample">Try fictional sample</button><button id="clear">Clear</button></div><p id="status" role="status" aria-live="polite">Choose a file to begin.</p><label for="result">Extracted text</label><textarea id="result" readonly></textarea><button id="download" disabled>Download text</button><p><a href="/">Both local tools</a></p></main></html>`);
+}
+await writeFile(new URL('index.html',root),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unspill Trust local tools</title><link rel="stylesheet" href="/tools/standalone.css"><main><h1>Unspill Trust local tools</h1><ul><li><a href="/tools/pdf-page-extractor/">PDF page text extractor</a></li><li><a href="/tools/local-ocr/">English image OCR</a></li></ul><p>These utilities are not the complete Unspill application.</p></main></html>');

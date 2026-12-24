@@ -1,5 +1,11 @@
 # Unspill Trust releases
 
+## v0.1.1 — 2026-12-24
+
+- Add a standalone build and fictional sample for each local utility, browser regression checks and a scheduled router check.
+- Lock the CLI SDK dependency closure and document the verification scope.
+- Improve contribution and private vulnerability reporting guidance. No commercial application or service code added.
+
 ## v0.1.0 — 2026-12-24
 
 - First versioned source snapshot: protected router adapter, verification state, record encryption, device-pairing primitives, context inclusion and selected PDF pages.

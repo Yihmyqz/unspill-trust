@@ -20,3 +20,21 @@ jobs:
         run: sha256sum -c SHA256SUMS
       - name: Run synthetic tests without installing dependencies
         run: node --test tests/open-modules.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build only the public utilities
+        run: npm run build:tools
+      - name: Install browser test dependency
+        run: npm --prefix website install --no-save --ignore-scripts --omit=optional --no-audit --no-fund playwright@1.56.1
+      - name: Install Chromium
+        run: cd website && npx --no-install playwright install --with-deps chromium
+      - name: Test local processing and network boundary
+        run: npm run test:browser

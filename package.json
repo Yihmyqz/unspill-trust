@@ -1,1 +1,20 @@
-{"name":"unspill-trust","private":true,"version":"0.1.0","type":"module","engines":{"node":"24.x"},"dependencies":{"tinfoil":"1.4.0"},"scripts":{"test":"node --test tests/open-modules.test.mjs","verify:router":"node scripts/check-router.mjs"}}
+{
+  "name": "unspill-trust",
+  "private": true,
+  "version": "0.1.1",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "tinfoil": "1.4.0"
+  },
+  "scripts": {
+    "test": "node --test tests/open-modules.test.mjs",
+    "verify:router": "node scripts/check-router.mjs",
+    "build:tools": "npm --prefix website install --ignore-scripts --omit=optional --no-audit --no-fund && node scripts/build-standalone.mjs",
+    "serve:tools": "node scripts/serve-tools.mjs",
+    "test:browser": "node website/tests/browser.mjs"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

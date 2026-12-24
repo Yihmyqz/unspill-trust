@@ -1,13 +1,14 @@
-'use strict';
+import {sampleImage} from '/tools/sample-data.mjs';
 const $=id=>document.getElementById(id);
-let generation=0,worker,engine;
+let generation=0,worker,engine,selected;
 function loadEngine(){if(window.Tesseract)return Promise.resolve();if(!engine)engine=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/tools/assets/ocr/tesseract.min.js';script.onload=resolve;script.onerror=()=>{engine=undefined;reject(Error('OCR engine unavailable. Reload this page.'));};document.head.append(script);});return engine;}
 function status(message){$('status').textContent=message;}
-function reset(){generation++;if(worker){void worker.terminate().catch(()=>{});worker=undefined;}$('result').value='';$('download').disabled=true;$('run').disabled=!$('file').files.length;}
-$('file').onchange=()=>{reset();status($('file').files.length?'Ready to recognize the image locally.':'Choose a file to begin.');};
-$('clear').onclick=()=>{$('file').value='';reset();status('Choose a file to begin.');};
+function reset(){generation++;if(worker){void worker.terminate().catch(()=>{});worker=undefined;}$('result').value='';$('download').disabled=true;$('run').disabled=!selected;}
+$('file').onchange=()=>{selected=$('file').files[0];reset();status(selected?'Ready to recognize the image locally.':'Choose a file to begin.');};
+$('clear').onclick=()=>{$('file').value='';selected=undefined;reset();status('Choose a file to begin.');};
+$('sample').onclick=async()=>{selected=undefined;$('file').value='';reset();const ticket=generation;try{const fixture=await sampleImage();if(ticket!==generation)return;selected=fixture;reset();status('Fictional invoice ready. Recognize its text locally.');}catch{if(ticket===generation)status('Could not create sample image.');}};
 $('run').onclick=async()=>{
- const file=$('file').files[0];if(!file)return;
+ const file=selected;if(!file)return;
  if(file.size>10*1024*1024||!['image/png','image/jpeg','image/webp'].includes(file.type)){status('Choose a PNG, JPEG or WebP image of 10 MB or less.');return;}
  reset();const ticket=generation;$('run').disabled=true;let current;
  try{
