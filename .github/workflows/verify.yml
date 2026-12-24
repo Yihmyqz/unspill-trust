@@ -32,8 +32,6 @@ jobs:
           node-version: 24
       - name: Build only the public utilities
         run: npm run build:tools
-      - name: Capture public dependency lock candidate
-        run: cat website/package-lock.json
       - name: Install Chromium
         run: cd website && npx --no-install playwright install --with-deps chromium
       - name: Test local processing and network boundary

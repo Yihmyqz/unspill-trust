@@ -12,7 +12,7 @@
   "scripts": {
     "test": "node --test tests/open-modules.test.mjs",
     "verify:router": "node scripts/check-router.mjs",
-    "build:tools": "npm --prefix website install --ignore-scripts --omit=optional --no-audit --no-fund && node scripts/build-standalone.mjs",
+    "build:tools": "npm --prefix website ci --ignore-scripts --omit=optional --no-audit --no-fund && node scripts/build-standalone.mjs",
     "serve:tools": "node scripts/serve-tools.mjs",
     "test:browser": "node website/tests/browser.mjs"
   },

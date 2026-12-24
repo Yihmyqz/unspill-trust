@@ -1,5 +1,7 @@
 name: Live router verification
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '35 7 * * *'
   workflow_dispatch:

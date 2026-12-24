@@ -58,7 +58,7 @@ See [browser regression results](https://github.com/Yihmyqz/unspill-trust/action
 
 ## Scope, versions and evidence
 
-The current versioned source release is **v0.1.1**. The six shared modules and two browser tool scripts are extracted from the corresponding application source paths; private verification tests check the exact exported bytes. The version is independent of the Unspill product version. See [release evidence](docs/release-evidence.md) and [security architecture](docs/security-architecture.md). Native adapters, complete context projection and authorization are not part of this release. The complete website is not included. The two generic tools have their own minimal standalone build; only public utility modules and upstream dependencies are used. The tool dependency manifest pins direct versions, while the SDK has a transitive lockfile. Neither is proof of a reproducibly built full application.
+The current versioned source release is **v0.1.1**. The six shared modules and two browser tool scripts are extracted from the corresponding application source paths; private verification tests check the exact exported bytes. The version is independent of the Unspill product version. See [release evidence](docs/release-evidence.md) and [security architecture](docs/security-architecture.md). Native adapters, complete context projection and authorization are not part of this release. The complete website is not included. The two generic tools have their own minimal standalone build; only public utility modules and upstream dependencies are used. The tool dependency lockfile and the SDK transitive lockfile pin reviewed dependency versions and checksums. Neither is proof of a reproducibly built full application.
 
 ## Report a concern
 
