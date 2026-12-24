@@ -1,3 +1,4 @@
+import {samplePdf} from '/tools/sample-data.mjs';
 import {selectPdfPages} from '/tools/assets/pdf-selection.mjs';
 import * as pdfjs from '/tools/assets/pdf/pdf.min.mjs';
 pdfjs.GlobalWorkerOptions.workerSrc = '/tools/assets/pdf/pdf.worker.min.mjs';
@@ -6,17 +7,19 @@ let task, pdf, generation=0;
 function status(message){$('status').textContent=message;}
 function reset(){generation++;const old=task;task=pdf=undefined;void old?.destroy().catch(()=>{});$('pages').value='';$('pages').disabled=true;$('run').disabled=true;$('result').value='';$('download').disabled=true;}
 $('clear').onclick=()=>{reset();$('file').value='';status('Choose a file to begin.');};
-$('file').onchange=async()=>{
- reset();const ticket=generation,file=$('file').files[0];if(!file)return;
+$('file').onchange=()=>openFile($('file').files[0]);
+$('sample').onclick=()=>{$('file').value='';void openFile(samplePdf(),true);};
+async function openFile(file,example=false){
+ reset();const ticket=generation;if(!file)return;
  if(file.size>20*1024*1024){status('Choose a PDF of 20 MB or less.');return;}
  status('Opening PDF locally…');
  try{
    const data=new Uint8Array(await file.arrayBuffer());if(ticket!==generation)return;
    task=pdfjs.getDocument({data,useWorkerFetch:false,useWasm:false,disableFontFace:true,isEvalSupported:false,stopAtErrors:true,verbosity:0});
    const opened=await task.promise;if(ticket!==generation)return;pdf=opened;
-   $('pages').disabled=false;$('pages').value='1';$('run').disabled=false;status(pdf.numPages+' pages. Choose up to 12 pages.');
+   $('pages').disabled=false;$('pages').value=example?'2, 3':'1';$('run').disabled=false;status(pdf.numPages+' pages. Choose up to 12 pages.');
  }catch{if(ticket===generation){reset();status('Could not open the PDF. Try an unlocked, valid PDF.');}}
-};
+}
 function parse(text,total){
  const chosen=new Set();
  for(const part of text.split(',')){

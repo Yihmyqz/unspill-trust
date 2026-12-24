@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private vulnerability reporting
+    url: https://github.com/Yihmyqz/unspill-trust/security/advisories/new
+    about: Report security vulnerabilities privately.
+  - name: Product support
+    url: https://unspill.ai/faq/
+    about: Help with the commercial Unspill product.

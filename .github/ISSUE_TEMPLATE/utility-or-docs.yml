@@ -1,0 +1,33 @@
+name: Utility, documentation or synthetic test improvement
+description: Report a reproducible public-source issue without private data.
+body:
+  - type: markdown
+    attributes:
+      value: Never post vulnerability details or real files. Use Security → Report a vulnerability privately.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component
+      options:
+        - Documentation or evidence
+        - PDF text extractor
+        - Local image OCR
+        - Synthetic source test
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Source release or commit
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened, and how can we reproduce it with fictional data?
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Data check
+      options:
+        - label: I have not included real user files, personal data, credentials, or exploitable security details.
+          required: true
